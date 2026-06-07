@@ -1,0 +1,229 @@
+/* =========================================
+    7. VARIABLES ADICIONALES (Paleta Slate)
+   ========================================= */
+:root {
+    --fp-slate-50: #f8fafc;
+    --fp-slate-100: #f1f5f9;
+    --fp-slate-200: #e2e8f0;
+    --fp-slate-400: #94a3b8;
+    --fp-slate-500: #64748b;
+    --fp-slate-600: #475569;
+    --fp-slate-700: #334155;
+    --fp-slate-900: #0f172a;
+}
+
+/* =========================================
+    8. UTILIDADES Y ANIMACIONES
+   ========================================= */
+.scrollbar-hide::-webkit-scrollbar,
+.chip-scroll::-webkit-scrollbar { display: none; }
+.scrollbar-hide, .chip-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+
+.border-dashed { border: 1px dashed var(--fp-border-color) !important; }
+.hover-bg-light:hover { background-color: rgba(246, 247, 248, 0.8); }
+.hover-text-primary:hover { color: var(--bs-primary) !important; transition: color 0.2s; }
+
+/* Animaciones */
+@keyframes pulse-dot {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(25, 135, 84, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(25, 135, 84, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(25, 135, 84, 0); }
+}
+.pulse-dot { width: 8px; height: 8px; border-radius: 50%; background-color: var(--fp-success); animation: pulse-dot 2s infinite; }
+
+@keyframes ping {
+    75%, 100% { transform: scale(2); opacity: 0; }
+}
+.animate-ping { animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite; }
+
+/* =========================================
+    9. LAYOUT Y NAVEGACIÓN
+   ========================================= */
+.sidebar { width: var(--fp-sidebar-width); border-right: 1px solid var(--fp-border-color); }
+.sidebar-left { width: 320px; flex-shrink: 0; border-right: 1px solid var(--fp-border-color); }
+.sidebar-right { width: 384px; flex-shrink: 0; background-color: var(--bs-body-bg); }
+.center-panel { border-right: 1px solid var(--fp-border-color); }
+.main-container { height: calc(100vh - 64px); max-width: 1600px; }
+.container-max { max-width: 1280px; margin: 0 auto; } /* Unificado al mayor tamaño */
+
+/* Enlaces y Tabs */
+.nav-link-custom, .sidebar-link { color: var(--fp-text-main); font-size: 0.875rem; font-weight: 500; text-decoration: none; transition: all 0.2s; }
+.nav-link-custom:hover { color: var(--bs-primary); }
+.sidebar-link:hover { background-color: var(--bs-body-bg); }
+.sidebar-link.active { background-color: rgba(19, 127, 236, 0.1); color: var(--bs-primary); }
+.nav-link-active { color: var(--bs-primary); font-weight: 700; border-bottom: 2px solid var(--bs-primary); }
+
+.nav-tabs-custom .nav-link { color: var(--fp-text-muted); border: none; border-bottom: 2px solid transparent; font-weight: 700; padding-bottom: 0.75rem; padding-inline: 0; margin-right: 2rem; }
+.nav-tabs-custom .nav-link.active { color: var(--bs-primary); border-bottom: 2px solid var(--bs-primary); background: transparent; }
+.nav-tabs-custom .nav-link:hover:not(.active) { color: var(--fp-text-main); border-bottom-color: #dee2e6; }
+
+/* =========================================
+    10. COMPONENTES: TIMELINE (Línea de tiempo)
+   ========================================= */
+.timeline-item { position: relative; padding-left: 2rem; padding-bottom: 1.5rem; border-left: 2px solid rgba(var(--bs-primary-rgb), 0.2); }
+.timeline-item:last-child { border-left-color: transparent; }
+.timeline-item.dashed { border-left: 2px dashed #e2e8f0; }
+.timeline-dot { position: absolute; left: -9px; top: 0; width: 16px; height: 16px; border-radius: 50%; background-color: var(--bs-primary); border: 4px solid #fff; }
+.timeline-dot.empty { background-color: #e2e8f0; }
+
+.timeline-border { border-left: 2px solid var(--fp-border-color); padding-left: 2rem; position: relative; }
+.timeline-border .timeline-dot { left: -2.35rem; width: 20px; height: 20px; }
+
+.timeline-icon { width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 2; }
+.timeline-line { width: 2px; flex-grow: 1; min-height: 24px; background-color: #dbe0e6; margin: 4px 0; }
+.timeline-line.active { background-color: var(--fp-success); }
+
+/* =========================================
+    11. COMPONENTES: GRÁFICOS SIMULADOS
+   ========================================= */
+.chart-container, .bar-chart-container, .chart-bar-container { height: 256px; width: 100%; position: relative; }
+.bar-column, .bar-wrapper { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; flex: 1; border-top-left-radius: 0.25rem; border-top-right-radius: 0.25rem; background-color: rgba(19, 127, 236, 0.2); }
+.bar-fill { background-color: var(--bs-primary); width: 100%; position: absolute; bottom: 0; border-top-left-radius: 0.25rem; border-top-right-radius: 0.25rem; }
+.bar-dot { width: 8px; height: 8px; border-radius: 50%; background-color: var(--bs-primary); position: absolute; top: -4px; left: 50%; transform: translateX(-50%); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+.bar-tooltip { display: none; position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); background-color: var(--fp-text-main); color: white; font-size: 10px; padding: 4px 8px; border-radius: 4px; white-space: nowrap; margin-bottom: 8px; z-index: 10; }
+.bar-column:hover .bar-tooltip, .bar-wrapper:hover .bar-tooltip { display: block; opacity: 1; }
+
+/* =========================================
+    12. FORMULARIOS, BOTONES Y OTROS
+   ========================================= */
+.form-control-custom { border: none; box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
+.form-control-custom:focus { box-shadow: 0 0 0 2px var(--bs-primary); }
+.input-seamless { border: none !important; box-shadow: none !important; background-color: transparent !important; padding: 0 !important; }
+.input-seamless:focus { outline: none !important; }
+.input-h-56 { height: 56px; }
+
+input[type=range]::-webkit-slider-thumb { background: var(--bs-primary); }
+input[type=range]::-moz-range-thumb { background: var(--bs-primary); }
+
+.specialty-card { border: 1px solid var(--fp-border-color); transition: all 0.2s; cursor: pointer; }
+.specialty-card:hover { border-color: var(--bs-primary); }
+.specialty-card.active-specialty { border-color: var(--bs-primary); background-color: rgba(19, 127, 236, 0.05); }
+
+.btn-filter, .btn-chip { background-color: white; border: 1px solid var(--fp-border-color); border-radius: 0.5rem; color: var(--fp-text-main); font-weight: 500; transition: background-color 0.2s; }
+.btn-chip { padding: 0.25rem 1rem; height: 32px; display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 50rem; font-size: 0.875rem; white-space: nowrap; }
+.btn-filter:hover, .btn-chip:hover { background-color: #f8f9fa; }
+
+.btn-action { color: var(--fp-text-muted); padding: 0.375rem; border: none; background: transparent; border-radius: 0.25rem; transition: color 0.2s; }
+.btn-action:hover, .btn-action.active { color: var(--bs-primary); }
+
+.drag-drop-zone { transition: all 0.2s ease-in-out; }
+.drag-drop-zone:hover { border-color: var(--bs-primary) !important; }
+.drag-drop-zone:hover .upload-icon-wrapper { transform: scale(1.1); }
+.upload-icon-wrapper { transition: transform 0.2s ease-in-out; }
+
+.star-rating .material-symbols-outlined { color: #ffc107; cursor: pointer; font-size: 1.25rem; }
+.step-badge { width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; }
+.progress-custom { height: 12px; border-radius: 50rem; }
+.stock-progress { height: 6px; background-color: var(--fp-border-color); }
+.alert-card { border-left-width: 4px; border-left-style: solid; }
+.panel-sticky { position: sticky; top: 6rem; }
+.purchase-item { background-color: var(--fp-bg-light); border-radius: 0.5rem; padding: 0.75rem; }
+
+/* =========================================
+    13. COMPLEMENTO DE TABLAS
+   ========================================= */
+.card-table-container { background-color: white; border: 1px solid var(--fp-border-color); border-radius: 0.75rem; overflow: hidden; box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
+.table-custom td { padding: 1rem 1.5rem; vertical-align: middle; border-bottom: 1px solid var(--fp-border-color); }
+.table-custom tr:hover td { background-color: #f8f9fa; }
+.table-custom tr:last-child td { border-bottom: none; }
+.tr-active td { background-color: rgba(19, 127, 236, 0.05); border-bottom: 1px solid var(--fp-border-color); }
+.tr-active td:first-child { box-shadow: inset 4px 0 0 0 var(--bs-primary); }
+.tr-active:hover td { background-color: rgba(19, 127, 236, 0.08); }
+
+/* =========================================
+    14. ACTUALIZACIÓN: NUEVOS ELEMENTOS Y BADGES
+   ========================================= */
+:root {
+    /* Nueva variable de fondo para elementos */
+    --fp-bg-element: #f0f2f4;
+}
+
+/* Tipografía y Layout Extra */
+.text-xxs { font-size: 0.625rem; } /* 10px */
+.max-w-custom { max-width: var(--fp-max-width); margin-left: auto; margin-right: auto; }
+.sidebar-width { width: 256px; flex-shrink: 0; }
+
+/* Actualización de Iconos (Mejora el centrado) */
+.material-symbols-outlined {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Tarjetas y Contenedores */
+.card-custom { 
+    background-color: white; 
+    border: 1px solid var(--fp-border-color); 
+    border-radius: 0.75rem; 
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); 
+}
+
+/* Formularios y Buscadores Personalizados */
+.search-container { background-color: var(--fp-bg-element); border-radius: 0.5rem; }
+.search-input { background: transparent; border: none; outline: none; box-shadow: none; font-size: 0.875rem; }
+.search-input:focus { box-shadow: none; background: transparent; }
+.form-select-custom { border: 1px solid var(--fp-border-color); border-radius: 0.5rem; font-size: 0.875rem; padding: 0.5rem 0.75rem; }
+.form-select-custom:focus { border-color: var(--bs-primary); box-shadow: 0 0 0 0.2rem rgba(var(--bs-primary-rgb), 0.25); }
+
+/* Navegación Adicional (Tabs y Sidebar) */
+.content-tab { 
+    border: none; 
+    background: transparent; 
+    border-bottom: 2px solid transparent; 
+    color: var(--fp-text-muted); 
+    padding: 1rem 0 0.75rem 0; 
+    font-size: 0.875rem; 
+    font-weight: 700; 
+    transition: color 0.2s; 
+}
+.content-tab:hover { color: var(--bs-primary); }
+.content-tab.active { border-bottom-color: var(--bs-primary); color: var(--bs-primary); }
+
+.sidebar-link { 
+    display: flex; 
+    align-items: center; 
+    gap: 0.75rem; 
+    padding: 0.625rem 0.75rem; 
+    border-radius: 0.5rem; 
+}
+
+/* Colores de Badges (Etiquetas de estado) */
+.bg-purple-light { background-color: #faf5ff; }
+.text-purple { color: #9333ea; }
+.bg-cyan-light { background-color: #ecfeff; }
+.text-cyan { color: #0891b2; }
+.bg-orange-light { background-color: #fff7ed; }
+.text-orange { color: #ea580c; }
+.bg-red-light { background-color: #fef2f2; }
+.text-red { color: #dc2626; }
+
+/* Actualización de Gráficos de Barra */
+.chart-bar-container { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+.chart-bar-bg { width: 100%; background-color: rgba(var(--bs-primary-rgb), 0.2); border-radius: 0.5rem 0.5rem 0 0; position: relative; transition: background-color 0.2s; }
+.chart-bar-bg:hover { background-color: rgba(var(--bs-primary-rgb), 0.3); }
+.chart-bar-fill { position: absolute; bottom: 0; left: 0; right: 0; background-color: var(--bs-primary); border-radius: 0.5rem 0.5rem 0 0; }
+
+/* Barras de Progreso Lineales */
+.progress-custom { height: 0.5rem; background-color: var(--fp-bg-element); overflow: hidden; }
+.progress-bar-custom { height: 100%; border-radius: 999px; }
+
+/* Utilidades de texto personalizadas */
+.text-main { color: #1e293b !important; }
+.text-muted-custom { color: #64748b !important; }
+.text-sm { font-size: 0.875rem !important; } /* 14px */
+.text-xs { font-size: 0.75rem !important; } /* 12px */
+.tracking-wider { letter-spacing: 0.05em !important; }
+
+/* Utilidades de bordes */
+.border-custom { border: 1px solid #e2e8f0 !important; }
+
+/* Gráfico de barras (Detalles visuales) */
+.bar-dot {
+    width: 100%;
+    height: 4px;
+    background-color: rgba(255, 255, 255, 0.4);
+    border-radius: 4px 4px 0 0;
+}
+.bar-fill {
+    transition: height 0.3s ease;
+}
