@@ -13,7 +13,7 @@
     <style>
         /* 1. VARIABLES GLOBALES (Sobrescribiendo Bootstrap) */
         :root {
-            var(--bs-primary): #137fec;
+            --bs-primary: #137fec;
             --bs-primary-rgb: 19, 127, 236;
             --bs-body-bg: #f6f7f8;
             --bs-body-font-family: 'Inter', sans-serif;
@@ -50,10 +50,9 @@
         .header-nav { 
             height: 80px; 
             border-bottom: 1px solid var(--fp-border); 
-            transition: transform 0.3s ease-in-out; /* Animación suave */
+            transition: transform 0.3s ease-in-out;
         }
         
-        /* Clase para ocultar el header moviéndolo hacia arriba */
         .header-hidden {
             transform: translateY(-100%);
         }
@@ -85,6 +84,15 @@
             border-radius: 6px; 
             padding: 6px 12px; 
         }
+        
+        /* Estilo especial para el botón de cerrar sesión */
+        .nav-link-logout {
+            color: #ef4444; /* Rojo para destacar salida */
+        }
+        .nav-link-logout:hover {
+            background-color: #fef2f2;
+            color: #dc2626;
+        }
 
         /* 6. COMPONENTES ESPECÍFICOS DEL DASHBOARD */
         .action-card { 
@@ -112,7 +120,7 @@
                 <span class="material-symbols-outlined text-dark">menu</span>
             </button>
 
-            <div class="d-flex align-items-center gap-3 text-dark">
+            <a href="{{ url('/inicio') }}" class="d-flex align-items-center gap-3 text-dark text-decoration-none">
                 <div class="d-flex align-items-center justify-content-center" style="width: 55px; height: 55px;">
                     <img src="{{ asset('img/logoFP.png') }}" alt="Logo Fundición Pacífico" style="width: 100%; height: 100%; object-fit: contain;">
                 </div>
@@ -120,15 +128,30 @@
                     <h2 class="m-0 fs-5 fw-bold text-dark" style="letter-spacing: -0.015em; line-height: 1;">Fundición Pacífico</h2>
                     <span class="text-primary fw-medium d-none d-sm-block" style="font-size: 12px;">Sistema web Industrial de Grifería</span>
                 </div>
-            </div>
+            </a>
         </div>
 
         <div class="d-flex align-items-center gap-2 gap-md-3">
-            <button class="btn btn-light icon-box position-relative border-0" style="background-color: var(--fp-bg-hover);">
-                <span class="material-symbols-outlined text-secondary">notifications</span>
-                <span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle" style="margin-top: 10px; margin-left: -10px;"></span>
-            </button>
-            <div class="rounded-circle bg-secondary d-none d-sm-block" style="width: 40px; height: 40px; background-image: url('https://ui-avatars.com/api/?name=Admin&background=cbd5e1'); background-size: cover; border: 2px solid white;"></div>
+            <div class="dropdown">
+                <a href="#" class="d-block link-dark text-decoration-none" id="dropdownUser" data-bs-toggle="dropdown" aria-expanded="false">
+                    @php 
+                        $userName = Auth::user() ? (Auth::user()->nombres_empleado . ' ' . Auth::user()->apellidos_empleado) : 'FP'; 
+                    @endphp
+                    <img src="https://ui-avatars.com/api/?name={{ urlencode($userName) }}&background=cbd5e1&color=0f172a" alt="Perfil" width="40" height="40" class="rounded-circle border border-2 border-white shadow-sm">
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="dropdownUser">
+                    <li class="px-3 py-2 text-center border-bottom">
+                        <strong class="d-block text-dark">{{ Auth::user()->nombres_empleado ?? 'Usuario' }} {{ Auth::user()->apellidos_empleado ?? '' }}</strong>
+                        <span class="text-muted" style="font-size: 0.85rem;">{{ Auth::user()->email_empleado ?? 'No disponible' }}</span>
+                    </li>
+                    <li>
+                        <a class="dropdown-item d-flex align-items-center gap-2 mt-2" href="{{ route('empleados.perfil') }}">
+                            <span class="material-symbols-outlined" style="font-size: 18px;">person</span> 
+                            Mi Perfil
+                        </a>
+                    </li>
+                </ul>
+            </div>
         </div>
     </header>
 
@@ -154,10 +177,11 @@
                 </a>
                 <div class="collapse" id="menuProveedores">
                     <div class="d-flex flex-column ps-5 pe-2 py-1 gap-1 mb-2">
-                        <a href="/gestion_proveedores" class="text-decoration-none submenu-link fs-6">Gestión Principal</a>
-                        <a href="/proveedores/create" class="text-decoration-none submenu-link fs-6">Nuevo Registro</a>
-                        <a href="/form" class="text-decoration-none submenu-link fs-6">Evaluaciones</a>
-                        <a href="/estadisticas_proveedores" class="text-decoration-none submenu-link fs-6">Estadísticas</a>
+                        <a href="{{ route('proveedores.index') }}" class="text-decoration-none submenu-link fs-6">Gestión Principal</a>
+                        <a href="/proveedores/create" class="text-decoration-none submenu-link fs-6">Nuevo Proveedor</a>
+                        <a href="{{ route('materiales.create') }}" class="text-decoration-none submenu-link fs-6">Registrar Material</a>
+                        <a href="{{ route('proveedores.eval_general') }}" class="text-decoration-none submenu-link fs-6">Evaluaciones</a>
+                        <a href="/proveedores.estadisticas" class="text-decoration-none submenu-link fs-6">Estadísticas</a>
                     </div>
                 </div>
 
@@ -170,26 +194,25 @@
                 </a>
                 <div class="collapse" id="menuCompras">
                     <div class="d-flex flex-column ps-5 pe-2 py-1 gap-1 mb-2">
-                        <a href="/gestion_com_cos" class="text-decoration-none submenu-link fs-6">Gestión Principal</a>
                         <a href="/ordenes" class="text-decoration-none submenu-link fs-6">Órdenes de Compra</a>
                         <a href="/estadisticas_com" class="text-decoration-none submenu-link fs-6">Estadísticas</a>
                     </div>
                 </div>
 
-                <a class="d-flex align-items-center gap-3 text-decoration-none nav-link-custom mb-1" href="/gestion_usuarios">
+                <a class="d-flex align-items-center gap-3 text-decoration-none nav-link-custom mb-1" href="{{ route('empleados.index') }}">
                     <span class="material-symbols-outlined">badge</span>
                     <span class="fs-6">Gestión de Usuarios</span>
                 </a>
                 
                 <div class="mt-auto border-top pt-3">
-                    <a class="d-flex align-items-center gap-3 text-decoration-none nav-link-custom mb-1" href="#">
-                        <span class="material-symbols-outlined">admin_panel_settings</span>
-                        <span class="fs-6">Administración</span>
-                    </a>
-                    <a class="d-flex align-items-center gap-3 text-decoration-none nav-link-custom text-danger" href="#">
+                    <a class="d-flex align-items-center gap-3 text-decoration-none nav-link-custom nav-link-logout mb-1" href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
                         <span class="material-symbols-outlined">logout</span>
                         <span class="fs-6 fw-medium">Cerrar Sesión</span>
                     </a>
+
+                    <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
+                        @csrf
+                    </form>
                 </div>
             </div>
         </aside>
@@ -217,16 +240,12 @@
         window.addEventListener("scroll", function() {
             let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
 
-            // Si scrolleas hacia abajo y pasaste la altura del header
             if (scrollTop > lastScrollTop && scrollTop > headerHeight) {
                 header.classList.add('header-hidden');
-            } 
-            // Si scrolleas hacia arriba
-            else if (scrollTop < lastScrollTop) {
+            } else if (scrollTop < lastScrollTop) {
                 header.classList.remove('header-hidden');
             }
             
-            // Para evitar bugs en el efecto "rebote" de los celulares (Safari/iOS)
             lastScrollTop = scrollTop <= 0 ? 0 : scrollTop; 
         });
     });

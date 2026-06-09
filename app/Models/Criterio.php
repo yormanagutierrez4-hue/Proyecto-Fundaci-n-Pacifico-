@@ -2,11 +2,18 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Criterio extends Model
 {
-    /** @use HasFactory<\Database\Factories\CriterioFactory> */
-    use HasFactory;
+    protected $table = 'criterio';
+
+    protected $fillable = ['nombre_criterio', 'puntaje_max', 'descripcion_criterio'];
+
+    public function evaluaciones()
+    {
+        return $this->belongsToMany(Evaluacion::class, 'evaluacion_criterio')
+                    ->withPivot('puntaje_obt')
+                    ->withTimestamps();
+    }
 }

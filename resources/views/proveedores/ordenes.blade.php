@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Gestión de Órdenes de Compra - Fundición Pacífico')
+@section('title', 'Órdenes de Compra - Fundición Pacífico')
 
 @section('content')
  <div class="container-max mx-auto d-flex flex-column gap-4 pb-5">

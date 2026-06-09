@@ -12,14 +12,13 @@ return new class extends Migration
     public function up(): void
 {
     Schema::create('criterio', function (Blueprint $table) {
-        $table->id();
-        $table->string('nombre_criterio');
-        $table->integer('puntaje_max');
+        $table->id(); // PK personalizada
+        $table->string('nombre_criterio', 150);
+        $table->integer('puntaje_max')->default(5); // 5 estrellas
         $table->text('descripcion_criterio');
         $table->timestamps();
     });
 }
-
     /**
      * Reverse the migrations.
      */

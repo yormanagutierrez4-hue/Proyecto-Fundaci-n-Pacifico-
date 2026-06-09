@@ -93,24 +93,32 @@
                                 @enderror
                             </div>
 
-                            {{-- MATERIALES ESPECÍFICOS --}}
+                            {{-- MATERIALES ESPECÍFICOS Y PRECIOS --}}
                             <div class="col-12">
-                                <label class="form-label fw-bold">Materiales Específicos que Provee <span class="text-danger">*</span></label>
-                                <select name="materiales[]" id="materiales" class="form-select form-select-lg fs-6" multiple size="4" required>
+                                <label class="form-label fw-bold">Materiales Disponibles y Precios <span class="text-danger">*</span></label>
+                                <div class="row g-3">
                                     @foreach($materiales as $material)
-                                        <option value="{{ $material->id }}" 
-                                            {{ in_array($material->ID_material, old('materiales', [])) ? 'selected' : '' }}>
-                                            {{ $material->nombre_material }} ({{ $material->marca ?: 'Sin marca' }})
-                                        </option>
+                                        <div class="col-md-6">
+                                            <div class="p-3 border rounded bg-light d-flex align-items-center justify-content-between">
+                                                <div class="form-check mb-0">
+                                                    <input class="form-check-input" type="checkbox" name="materiales[]" value="{{ $material->id }}" id="material_{{ $material->id }}" {{ in_array($material->id, old('materiales', [])) ? 'checked' : '' }}>
+                                                    <label class="form-check-label fw-medium" for="material_{{ $material->id }}">
+                                                        {{ $material->nombre_material }} <small class="text-muted">({{ $material->marca ?: 'Sin marca' }})</small>
+                                                    </label>
+                                                </div>
+                                                <div class="input-group input-group-sm" style="width: 140px;">
+                                                    <span class="input-group-text">$</span>
+                                                    <input type="number" step="0.01" name="precios[{{ $material->id }}]" class="form-control" placeholder="0.00" value="{{ old('precios.'.$material->id) }}">
+                                                </div>
+                                            </div>
+                                        </div>
                                     @endforeach
-                                </select>
+                                </div>
                                 @error('materiales')
-                                    <div class="text-danger small mt-1">{{ $message }}</div>
-                                @enderror
-                                @error('materiales.*')
-                                    <div class="text-danger small mt-1">{{ $message }}</div>
+                                    <div class="text-danger small mt-2">{{ $message }}</div>
                                 @enderror
                             </div>
+                            
                         </div>
                     </div>
                     

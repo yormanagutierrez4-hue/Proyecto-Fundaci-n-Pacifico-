@@ -9,12 +9,12 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-    public function up(): void
-    {
-        Schema::table('proveedor', function (Blueprint $table) {
-            //
-        });
-    }
+    public function up()
+{
+    Schema::table('proveedor', function (Blueprint $table) {
+        $table->softDeletes(); // Crea la columna deleted_at
+    });
+}
 
     /**
      * Reverse the migrations.

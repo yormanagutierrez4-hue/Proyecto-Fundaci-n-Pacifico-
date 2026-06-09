@@ -4,22 +4,18 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes; 
 
 class Proveedor extends Model
 {
-    /** @use HasFactory<\Database\Factories\ProveedorFactory> */
-    use HasFactory;
+    use HasFactory, SoftDeletes; 
 
-    // 1. Evita que busque "proveedors" (usa el nombre exacto de tu migración/BD)
+    // Usar el nombre exacto de la tabla en tu base de datos
     protected $table = 'proveedor'; 
 
-    // 2. IMPORTANTE: Tu clave primaria personalizada según tu diagrama
-    protected $primaryKey = 'ID_proveedor';
-
-    // 3. Campos que se pueden llenar desde el formulario (sin 'tipo_material')
     protected $fillable = [
         'razon_social', 
-        'telefono_proovedor', // Revisa si en tu migración lo escribiste con doble 'o' o normal
+        'telefono_proveedor', 
         'correo_proveedor', 
         'rif', 
         'direccion'
@@ -30,17 +26,28 @@ class Proveedor extends Model
      */
     public function materiales()
     {
-        /* * Al usar belongsToMany con IDs personalizados, el orden de los parámetros es:
-         * 1. El Modelo con el que te relacionas (Material)
-         * 2. El nombre exacto de la tabla pivote/intermedia
-         * 3. La clave foránea de ESTE modelo (Proveedor) en la tabla pivote
-         * 4. La clave foránea del OTRO modelo (Material) en la tabla pivote
-         */
         return $this->belongsToMany(
             Material::class, 
             'proveedor_material', 
-            'ID_proveedor', 
-            'ID_material'
-        );
+            'proveedor_id', 
+            'material_id'
+        )->withPivot('precio_actual'); 
+    } 
+
+    /**
+     * Relación Uno a Muchos con Evaluación
+     */
+    public function evaluaciones()
+    {
+        return $this->hasMany(Evaluacion::class);
+    }
+
+    /**
+     * Relación Uno a Muchos con OrdenCompra
+     */
+    public function ordenes()
+    {
+        // Un proveedor tiene muchas órdenes de compra
+        return $this->hasMany(OrdenCompra::class, 'proveedor_id');
     }
 }

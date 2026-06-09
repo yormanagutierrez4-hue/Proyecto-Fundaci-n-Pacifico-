@@ -18,7 +18,6 @@ return new class extends Migration
         $table->string('correo_proveedor');
         $table->string('rif');
         $table->text('direccion');
-        $table->string('tipo_material');
         $table->timestamps();
     });
 }
